@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signin Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: url("img1.jpg") no-repeat center fixed;
+            background-size: cover;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(139, 40, 73, 0.411);
+            width: 350px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333333;
+            text-align: center;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555555;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #c9c7c7;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #f7f0f4;
+            color: #1a1818;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #f068a7;
+        }
+
+        .form-group label.terms {
+            font-size: 12px;
+            color: #ce6998;
+            text-align: center;
+            display: block;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            border: 1.5px solid #ccc;
+            color: black;
+            cursor: pointer;
+            background-color: #fff;
+        }
+
+        .social-button img {
+            width: 16px;
+            margin-right: 10px;
+        }
+
+        .google-button:hover,
+        .apple-button:hover,
+        .facebook-button:hover {
+            background-color: #f2f2f2;
+        }
+
+        /* Popup styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .popup button {
+            background-color: #123653;
+            color: #ffffff;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .popup button:hover {
+            background-color: #446449;
+        }
+
+        footer {
+            width: 100%;
+            background-color: #8b7777;
+            color: lightcoral;
+            padding: 20px 10px;
+        }
+
+        .contact {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: black;
+            color: #fff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .contact h2 {
+            font-size: 1em;
+            color: lightcoral;
+            margin-bottom: 10px;
+        }
+
+        .contact p {
+            font-size: 1em;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>SIGNIN</h2>
+        <div class="social-login">
+            <button class="social-button google-button">
+                <img src="google.png" alt="Google">Continue with Google
+            </button>
+            <button class="social-button apple-button">
+                <img src="apple.png" alt="Apple">Continue with Apple
+            </button>
+            <button class="social-button facebook-button">
+                <img src="facebook.png" alt="Facebook">Continue with Facebook
+            </button>
+        </div>
+        <form onsubmit="handleSignin(event)">
+            <div class="form-group">
+                <label for="username">Username or Gmail</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <button type="submit">Signin</button>
+            </div>
+            <div class="form-group">
+                <label class="terms">By continuing, you confirm you are 18 or over and agree to our Privacy Policy and Terms of Use.</label>
+            </div>
+        </form>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">
+        <p>Signin Successful!</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+
+    <footer>
+        <div class="contact">
+            <h2>Contact Us</h2>
+            <p>Email: contact@learnweb.com</p>
+            <p>Phone: +123 456 7890</p>
+            <p>Address: 123, East Car Street, Virudhunagar - 626001</p>
+            <p>© 2013-2026 LearnWeb. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSignin(event) {
+            event.preventDefault();
+            document.getElementById('popup').style.display = 'block';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

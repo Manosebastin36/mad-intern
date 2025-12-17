@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width", initial-scale="1.0">
+    <title>Learn Web</title>
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        body {
+            width: 100%;
+            height: 100vh;
+           background:url(im1.jpg) no-repeat;
+           background-size:cover;
+           position: relative;
+    
+        }
+        .navbar {
+            display:inherit;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5.5px 12px;
+            font-weight: 800;
+            background-color: #8b7777;
+            color: #fff;
+        }
+        .navbar a {
+            color: #fff;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .navbar a:hover {
+            color:rgb(231, 121, 154);
+        }
+        .navbar .logo {
+            
+            font-size: 1.7em;
+            font-weight: 400 ;
+            color:rgb(184, 11, 63);
+        }
+         .main-content {
+            padding: 20px 60px;
+            background-color: #1a1818;
+            border-radius: 5dvb;
+            margin: 13px auto;
+            max-width: 700px;
+            text-align: center;
+        }
+        .main-content h1 {
+            font-size: 2.3em;
+            color: #ebe5e5;
+
+            margin-bottom: 13px;
+        }
+        .dropdown {
+    position:relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    text-decoration: none;
+    color: white;
+    font-weight: 400;
+    margin: 0 20px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #1a1a1a;
+    min-width: 140px;
+    border-radius: 60px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 8px;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 10px 14px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.97em;
+}
+
+.dropdown-content a:hover {
+    background-color: rgb(231, 121, 154);
+    color: black;
+}
+
+.dropdown:hover .dropdown-content {
+    display: inline-table;
+}
+
+footer
+{
+    width:100%;
+    background-color: #1a1818;
+    padding: 12px;
+    position: absolute;
+    bottom: 0%;
+    margin-top: 100%;
+
+}
+
+.footer-socials
+{
+    color:lightcoral;
+    font-weight: 500;
+    text-align: center;
+    
+}
+
+
+
+
+        </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="logo">
+            <img src="w2.jpg" height="42px" width="42px">
+            <span style="font-size: larger;">LearnWeb</span>
+        </div>
+        <div class="main">
+            <a href="front.html">| Home |</a>
+              <div class="dropdown">
+        <a href="#" class="dropbtn">| Internship |</a>
+        <div class="dropdown-content">
+            <a href="intern.html">Course</a>
+            <a href="carrer.html">Career</a>
+            <a href="#">Program</a>
+        </div>
+    </div>
+            <a href="Contact1.html">| Contact |</a>
+            <a href="signin1.html"> | 🔐Sign In |</a>
+        </div>
+    </nav>
+    <div class="main-content">
+        <h1>Welcome TO LearnWeb</h1>
+        
+    </div>
+   
+    <footer>
+ <div class="footer-socials">
+
+ 
+        <p>Copy Rights 2013-2026 @LearnWeb Allrights Reserved</p>
+    
+</div>
+
+</footer>
+</body>
+</html>
